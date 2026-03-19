@@ -738,6 +738,15 @@ void processRx(timeUs_t currentTimeUs)
         DISABLE_FLIGHT_MODE(MANUAL_MODE);
     }
 
+    // Handle manual pitch stabilization mode: passthrough on roll/yaw, angle stabilization on pitch
+    if (STATE(FIXED_WING_LEGACY) && sensors(SENSOR_ACC) &&
+        FLIGHT_MODE(MANUAL_MODE) && IS_RC_MODE_ACTIVE(BOXMANUALPITCHSTAB) &&
+        !navigationRequiresAngleMode() && !failsafeRequiresAngleMode()) {
+        ENABLE_FLIGHT_MODE(MANUAL_PITCH_STAB_MODE);
+    } else {
+        DISABLE_FLIGHT_MODE(MANUAL_PITCH_STAB_MODE);
+    }
+
     /* In airmode Iterm should be prevented to grow when Low thottle and Roll + Pitch Centered.
        This is needed to prevent Iterm winding on the ground, but keep full stabilisation on 0 throttle while in air
        Low Throttle + roll and Pitch centered is assuming the copter is on the ground. Done to prevent complex air/ground detections */

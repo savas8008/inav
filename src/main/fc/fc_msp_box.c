@@ -108,8 +108,9 @@ static const box_t boxes[CHECKBOX_ITEM_COUNT + 1] = {
     { .boxId = BOXGIMBALTLOCK,      .boxName = "GIMBAL LEVEL TILT", .permanentId = 65 },
     { .boxId = BOXGIMBALRLOCK,      .boxName = "GIMBAL LEVEL ROLL", .permanentId = 66 },
     { .boxId = BOXGIMBALCENTER,     .boxName = "GIMBAL CENTER",     .permanentId = 67 },
-    { .boxId = BOXGIMBALHTRK,       .boxName = "GIMBAL HEADTRACKER", .permanentId = 68 },
-    { .boxId = CHECKBOX_ITEM_COUNT, .boxName = NULL,                .permanentId = 0xFF }
+    { .boxId = BOXGIMBALHTRK,           .boxName = "GIMBAL HEADTRACKER",    .permanentId = 68 },
+    { .boxId = BOXMANUALPITCHSTAB,      .boxName = "MANUAL PITCH STAB",     .permanentId = 69 },
+    { .boxId = CHECKBOX_ITEM_COUNT,     .boxName = NULL,                    .permanentId = 0xFF }
 };
 
 // this is calculated at startup based on enabled features.
@@ -285,6 +286,7 @@ void initActiveBoxIds(void)
         }
         if (sensors(SENSOR_ACC)) {
             ADD_ACTIVE_BOX(BOXANGLEHOLD);
+            ADD_ACTIVE_BOX(BOXMANUALPITCHSTAB);
         }
     }
 
@@ -451,6 +453,7 @@ void packBoxModeFlags(boxBitmask_t * mspBoxModeFlags)
     CHECK_ACTIVE_BOX(IS_ENABLED(IS_RC_MODE_ACTIVE(BOXMIXERTRANSITION)), BOXMIXERTRANSITION);
 #endif
     CHECK_ACTIVE_BOX(IS_ENABLED(IS_RC_MODE_ACTIVE(BOXANGLEHOLD)),       BOXANGLEHOLD);
+    CHECK_ACTIVE_BOX(IS_ENABLED(FLIGHT_MODE(MANUAL_PITCH_STAB_MODE)),  BOXMANUALPITCHSTAB);
 
 #ifdef USE_SERIAL_GIMBAL
     if(IS_RC_MODE_ACTIVE(BOXGIMBALCENTER)) {
